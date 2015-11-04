@@ -1,1 +1,13 @@
-Welcome to the EuropeanaRS wiki!
+# EuropeanaRS
+
+EuropeanaRS is an open source Hybrid Learning Object Recommender System based on the Europeana repository (http://www.europeana.eu) and developed using **Ruby on Rails**.
+
+# Documentation  
+
+* [EuropeanaRS Installation](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Installation)
+* [EuropeanaRS installation in a production environment](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-installation-in-a-production-environment)
+* Setting up a EuropeanaRS instance
+* EuropeanaRS API
+* EuropeanaRS API JavaScript library
+* EuropeanaRS Search API
+* FAQ
