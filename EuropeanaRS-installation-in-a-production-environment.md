@@ -304,8 +304,11 @@ To finish the installation:
 ```bash
 cp  /u/apps/europeanars/shared/database.yml /u/apps/europeanars/current/config/database.yml
 cp  /u/apps/europeanars/shared/application_config.yml /u/apps/europeanars/current/config/application_config.yml
+cd /u/apps/europeanars/current
 bundle install --without development test
-bundle exec rake db:install RAILS_ENV=production
+bundle exec rake db:populate:install_production RAILS_ENV=production
+cd ..
+sudo rm -rf /u/apps/europeanars/current/
 sudo chown {username}:www-data /u/apps/europeanars/shared/log/searchd.production.pid
 sudo chmod 777 /u/apps/europeanars/shared/log/searchd.production.pid
 ```
