@@ -14,17 +14,13 @@
     4. <a href="#sphinx">Installing Sphinx</a>
     5. <a href="#postgres">Installing postgres</a>
     6. <a href="#passenger">Passenger Install</a>
-    7. <a href="#apacheaccess">Allowing Apache access</a>
-    8. <a href="#apachemods">Enabling Apache mods</a>  
 
 4. <a href="#europeanars_installation">Installing EuropeanaRS</a>
     1. <a href="#folder">Creating the folder structure</a>
     2. <a href="#production">Downloading Sources</a>
     3. <a href="#database">Configuring database access</a>
     4. <a href="#settings">Configuring EuropeanaRS settings</a>
-        1. <a href="#application">Application Config</a>
-        2. <a href="#depenv">Deployment Environment Config</a>
-        3. <a href="#apache">Apache Config</a>  
+    5. <a href="#apache">Apache Config</a>  
 
 5. <a href="#startup">Startup Scripts</a>
     1. <a href="#startup">Startup For EuropeanaRS</a>
@@ -163,25 +159,6 @@ production:
   password: {your_db_password}
 ```
 
-### <a name="apacheaccess">Allowing Apache access</a>
-To allow remote access to our server, we'll remove the deny all directives in /etc/apache2/apache2.conf by removing the following lines:
-```bash
-<Directory />
-        Options FollowSymLinks
-        AllowOverride None
-        Require all denied
-</Directory>
-<Directory /usr/share>
-        AllowOverride None
-        Require all granted
-</Directory>
-<Directory /var/www/>
-        Options Indexes FollowSymLinks
-        AllowOverride None
-        Require all granted
-</Directory>
-```
-
 ## <a name="settings">Configuring EuropeanaRS settings</a>
 
 ### <a name="application">Application Config</a>
@@ -191,10 +168,11 @@ cp /u/apps/europeanars/current/config/application_config.yml.example /u/apps/eur
 ```
 
 Edit the /u/apps/europeanars/shared/application_config.yml file to specify the settings of your EuropeanaRS instance.  
-For more information about how to edit this file, please check [Setting up a EuropeanaRS instance](https://github.com/agordillo/EuropeanaRS/wiki).
+For more information about how to edit this file, please check [Setting up a EuropeanaRS instance](https://github.com/agordillo/EuropeanaRS/wiki/Setting-up-a-EurpeanaRS-instance:-the-application_config.yml-file).
 
 ```yaml
 production:
+  domain: "localhost:3000"
   secret_token: ""     # Execute 'bundle exec rake secret' to generate a new secret_token and copy it here
   europeana:
     api_key: ""        #Request an API key here: http://labs.europeana.eu/api/introduction
@@ -265,20 +243,44 @@ production:
       los: 0
 ```
 
-### <a name="apache">Apache Config</a>
+## <a name="apache">Apache Config</a>
+
+### <a name="apacheaccess">Allowing Apache access</a>
+To allow remote access to our server, we'll remove the deny all directives in /etc/apache2/apache2.conf by removing the following lines:
+```bash
+<Directory />
+        Options FollowSymLinks
+        AllowOverride None
+        Require all denied
+</Directory>
+<Directory /usr/share>
+        AllowOverride None
+        Require all granted
+</Directory>
+<Directory /var/www/>
+        Options Indexes FollowSymLinks
+        AllowOverride None
+        Require all granted
+</Directory>
+```  
+
 To configure our web server, we need to create the file /etc/apache2/sites-available/europeanars.conf, with the following content:
 ```bash
 <VirtualHost *:80>
         ServerAdmin webmaster@localhost
-        ServerName XXXX.org
-        ServerAlias www.XXXX.org
-        ServerAlias m.XXXX.org
-        DocumentRoot /u/apps/europeanars/current/public/
+        ServerName example.com
+        ServerAlias www.example.com
+        DocumentRoot /u/apps/europeanars/current/public
         <Directory /u/apps/europeanars/current/public/>
-                AllowOverride all
-                Options -MultiViews
-                AllowOverride FileInfo
-        </Directory>
+		Options Indexes FollowSymLinks MultiViews
+    		AllowOverride All
+    		Order allow,deny
+    		allow from all
+		Require all granted
+	</Directory>
+
+	RailsEnv production
+
         ErrorLog ${APACHE_LOG_DIR}/error.log
         # Possible values include: debug, info, notice, warn, error, crit,
         # alert, emerg.
