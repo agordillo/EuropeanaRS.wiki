@@ -138,6 +138,16 @@ cd /u/apps/europeanars
 git clone https://github.com/agordillo/EuropeanaRS current
 ```  
 
+Copy the scripts into the shared folder:
+```bash
+cp /u/apps/europeanars/current/extras/check_daemon.sh /u/apps/europeanars/shared/check_daemon.sh
+```  
+
+Copy the cron task:
+```bash
+sudo cp /u/apps/europeanars/current/extras/cron/europeanars_cron /etc/cron.d/europeanars_cron
+```
+
 ## <a name="database">Configuring database</a>
 We will create the database file in /u/apps/europeanars/shared/database.yml , which will include the settings for accessing the postgresql database previously configured.
 
@@ -310,7 +320,7 @@ sudo chmod 777 /u/apps/europeanars/shared/log/searchd.production.pid
 ## <a name="deployment">Set up development machine for deployment</a>
 The next steps are taken in a development machine.  
 To install a development environment you can read the following instructions:
-[EuropeanaRS Installation](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Installation)
+[EuropeanaRS Installation](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Installation).
 
 In the development machine, we'll customize the production environment based on our deployment file in europeanars/config/deploy/{environment}.yml. The europeanars/config/deploy/example.yml contains all the information that should be filled in:
 
@@ -336,4 +346,63 @@ This way, we can specify several production environments for the same applicatio
   
 ## <a name="startup">Startup Scripts</a>
 To enable automatic startup for EuropeanaRS and sphinx services we'll follow the next steps.
-Coming soon...
+
+#### <a name="startup_sphinx">Startup For Sphinx</a>
+First, we should disable the autostart for sphinx if it's enabled (which is the default option in the sphinx version considered in this guide). To do that, we have to edit the /etc/default/sphinxsearch file:
+```bash
+#
+# Settings for the sphinxsearch searchd daemon
+# Please read /usr/share/doc/sphinxsearch/README.Debian for details.
+#
+
+# Should sphinxsearch run automatically on startup? (default: no)
+# Before doing this you might want to modify /etc/sphinxsearch/sphinx.conf
+# so that it works for you.
+START=no
+```
+
+After that, we should modify the /etc/rc.local file to load the check_daemon.sh script on startup. At this point the file /u/apps/europeanars/shared/check_daemon.sh should exists. If not, copy it from the sources, it's located at extras/check_daemon.sh. Furthermore, we have to disable again the autostart of sphinx on the rc.local file. The final rc.local file should look like this:
+
+```bash
+#!/bin/sh -e
+#
+# rc.local
+#
+# This script is executed at the end of each multiuser runlevel.
+# Make sure that the script will "exit 0" on success or any other
+# value on error.
+#
+# In order to enable or disable this script just change the execution
+# bits.
+#
+# By default this script does nothing.
+#/usr/bin/searchd --pidfile --config /u/apps/europeanars/current/config/production.sphinx.conf
+bash '/u/apps/europeanars/shared/check_daemon.sh'
+exit 0
+```
+
+### <a name="cron">Cron Tasks</a>
+Cron tasks are needed for:  
+a) allowing the web server to periodically check if all services (like sphinx) are running and to restart the ones that are stopped.  
+b) executing scheduled tasks in the background.  
+ 
+At this point the file /etc/cron.d/europeanars_cron should exists. If not, copy it from the git repository, the file its located at extras/cron/europeanars_cron.  
+We need to edit /etc/cron.d/europeanars_cron to replace 'username' with our {username}.  
+
+Then, we should edit the crontab file with
+```bash
+sudo crontab -e
+```
+And add the following line:
+```bash
+*/10 * * * * export CAP_USER={username} && /u/apps/europeanars/shared/check_daemon.sh
+```
+
+### <a name="symlink">Convenience Symlink</a>
+Finally, for ease of use, we create the following symbolic link in our home directory:
+```bash
+cd /home/{username}
+ln -s /u/apps/europeanars/current europeanars
+```
+
+
