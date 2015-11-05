@@ -1,37 +1,34 @@
 # How to install and deploy a EuropeanaRS instance in a production environment
 
 1. <a href="#requirements">Prerequisites</a>
-
+  
 2. <a href="#initial">Initial configuration</a>
     1. <a href="#root">Gaining root access</a>
     2. <a href="#updating">Updating your system</a>
     3. <a href="#locale">Setting the default locale</a>
-
+  
 3. <a href="#installation">Installing the production environment</a>
-    1. <a href="#base">Installing base packages</a>
-    2. <a href="#deps">Installing dependencies</a>
-    3. <a href="#ruby">Installing ruby</a>
-    4. <a href="#sphinx">Installing Sphinx</a>
-    5. <a href="#postgres">Installing postgres</a>
-    6. <a href="#passenger">Passenger Install</a>
-
+    1. <a href="#deps">Installing dependencies</a>
+    2. <a href="#ruby">Installing ruby</a>
+    3. <a href="#sphinx">Installing Sphinx</a>
+    4. <a href="#postgres">Installing postgres</a>
+    5. <a href="#passenger">Passenger Installation</a>
+  
 4. <a href="#europeanars_installation">Installing EuropeanaRS</a>
     1. <a href="#folder">Creating the folder structure</a>
-    2. <a href="#production">Downloading Sources</a>
-    3. <a href="#database">Configuring database access</a>
+    2. <a href="#sources">Download sources</a>
+    3. <a href="#database">Configuring database</a>
     4. <a href="#settings">Configuring EuropeanaRS settings</a>
-    5. <a href="#apache">Apache Config</a>  
+    5. <a href="#apache">Apache Config</a>
+    6. <a href="#installation_final">Final steps in the production machine</a>
+  
+5. <a href="#deployment">Final Deployment</a>
 
-5. <a href="#startup">Startup Scripts</a>
-    1. <a href="#startup">Startup For EuropeanaRS</a>
-    2. <a href="#startupsphinx">Startup For Sphinx</a>
-    3. <a href="#dblog">Database and log Deployment</a>
-    4. <a href="#cron">Cron Task</a>
-    5. <a href="#symlink">Convenience Symlink</a>  
-
-6. <a href="#deployment">Final Deployment</a>
-
-
+6. <a href="#startup">Startup Scripts</a>
+    1. <a href="#startup_sphinx">Startup For Sphinx</a>
+    2. <a href="#cron">Cron Task</a>
+    3. <a href="#symlink">Convenience Symlink</a>
+  
 
 ## <a name="requirements">Prerequisites</a>
 * A computer with:
@@ -64,7 +61,7 @@ sudo dpkg-reconfigure locales
 sudo update-locale LC_ALL="en_US.utf-8"
 ```
 
-##<a name="base">Installing base packages</a>  
+##<a name="installation">Installing the production environment</a>  
 
 ###<a name="deps">Installing dependencies</a>
 The following packages are needed dependencies for our environment, and can be installed by executing:
@@ -111,7 +108,7 @@ To create the europeanars_production database:
 sudo -u postgres createdb europeanars_production
 ```
 
-### <a name="passenger">Passenger Install</a>
+### <a name="passenger">Passenger Installation</a>
 To use the passenger app server for ruby, we'll install and configure it with the following commands:
 ```bash
 sudo apt-get install libapache2-mod-passenger
@@ -119,7 +116,7 @@ sudo a2enmod passenger
 sudo service apache2 restart
 ```
 
-## <a name="europeanars">Installing EuropeanaRS</a>
+## <a name="europeanars_installation">Installing EuropeanaRS</a>
 
 ### <a name="folder">Creating the folder structure</a>
 We will create the folder structure by executing the following commands:
@@ -133,7 +130,7 @@ mkdir /u/apps/europeanars/shared/log
 mkdir /u/apps/europeanars/shared/pids
 ```
 
-## <a name="production">Downloading Sources</a>
+## <a name="sources">Download sources</a>
 Next, we'll download the source code from git into /u/apps/europeanars by executing the following commands:  
 
 ```bash
@@ -141,7 +138,7 @@ cd /u/apps/europeanars
 git clone https://github.com/agordillo/EuropeanaRS current
 ```  
 
-## <a name="database">Configuring database access</a>
+## <a name="database">Configuring database</a>
 We will create the database file in /u/apps/europeanars/shared/database.yml , which will include the settings for accessing the postgresql database previously configured.
 
 ```bash
@@ -168,7 +165,7 @@ cp /u/apps/europeanars/current/config/application_config.yml.example /u/apps/eur
 ```
 
 Edit the /u/apps/europeanars/shared/application_config.yml file to specify the settings of your EuropeanaRS instance.  
-For more information about how to edit this file, please check [Setting up a EuropeanaRS instance](https://github.com/agordillo/EuropeanaRS/wiki/Setting-up-a-EurpeanaRS-instance:-the-application_config.yml-file).
+For more information about how to edit this file, please check [setting up a EuropeanaRS instance](https://github.com/agordillo/EuropeanaRS/wiki/Setting-up-a-EurpeanaRS-instance:-the-application_config.yml-file).
 
 ```yaml
 production:
@@ -294,13 +291,8 @@ Next, we will create symbolic links to the apache configuration files:
 sudo rm /etc/apache2/sites-enabled/000-default.conf
 sudo ln -s /etc/apache2/sites-available/europeanars.conf /etc/apache2/sites-enabled/europeanars.conf
 ```
-
-## <a name="startup">Startup Scripts</a>
-To enable automatic startup for EuropeanaRS and sphinx services we'll follow the next steps.
-Coming soon...
-
-
-### <a name="dblog">Final steps in the production machine</a>
+  
+### <a name="installation_final">Final steps in the production machine</a>
 
 To finish the installation:
 ```bash
@@ -314,7 +306,7 @@ sudo rm -rf /u/apps/europeanars/current/
 sudo chown {username}:www-data /u/apps/europeanars/shared/log/searchd.production.pid
 sudo chmod 777 /u/apps/europeanars/shared/log/searchd.production.pid
 ```
-
+  
 ## <a name="deployment">Set up development machine for deployment</a>
 The next steps are taken in a development machine.  
 To install a development environment you can read the following instructions:
@@ -340,4 +332,8 @@ This way, if we define a production environment in europeanars/config/deploy/pro
 ```bash
 bundle exec cap deploy DEPLOY=production
 ```
-This way, we can specify several production environments for the same application in our development machine.
+This way, we can specify several production environments for the same application in our development machine.  
+  
+## <a name="startup">Startup Scripts</a>
+To enable automatic startup for EuropeanaRS and sphinx services we'll follow the next steps.
+Coming soon...
