@@ -4,13 +4,12 @@
      1. <a href="#sshkeys">Generate SSH keys for GitHub</a>
  2. <a href="#development_install">Installation for development</a>
      1. <a href="#packages">Required packages</a>
-     2. <a href="#database">Database</a>
-         1. <a href="#database_postgresql">PostgreSQL installation</a>
-         2. <a href="#database_migrations">Setting up</a>
-     3. <a href="#set_up_europeanars">Set up the EuropeanaRS instance</a>
+     2. <a href="#set_up_europeanars">Set up the EuropeanaRS instance</a>
+     3. <a href="#database">Database</a>
+         1. <a href="#database">PostgreSQL installation</a>
+         2. <a href="#populate">Populate</a>
      4. <a href="#search_engine">Install the search engine</a>
-     5. <a href="#populate">Populate the database</a>
-     6. <a href="#development_server">Start server</a>
+     5. <a href="#development_server">Start server</a>
 
 **********************************************************************
 
@@ -18,7 +17,7 @@
 ## <a name="requirements">Previous requirements</a>
 
 * A computer with:
-  * **Ubuntu 14.04** (also works with Ubuntu 12.04)
+  * **Ubuntu 14.04**
   * Internet connection  
 
 Install **ruby**  and **git**:
