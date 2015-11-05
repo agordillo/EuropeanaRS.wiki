@@ -22,11 +22,11 @@
     5. <a href="#apache">Apache Config</a>
     6. <a href="#installation_final">Final steps in the production machine</a>
   
-5. <a href="#deployment">Final Deployment</a>
+5. <a href="#deployment">Set up development machine for deployment</a>
 
 6. <a href="#startup">Startup Scripts</a>
     1. <a href="#startup_sphinx">Startup For Sphinx</a>
-    2. <a href="#cron">Cron Task</a>
+    2. <a href="#cron">Cron Tasks</a>
     3. <a href="#symlink">Convenience Symlink</a>
   
 
@@ -91,7 +91,7 @@ sudo dpkg -i sphinxsearch_2.2.10-release-0ubuntu12~precise_amd64.deb
 ```
 
 ###<a name="postgres">Installing postgres</a>
-EuropeanaRS requires postgres as database management system. To install it:
+EuropeanaRS requires postgres 9.3.9+ as database management system. To install it:
 ```bash
 sudo apt-get install postgresql postgresql-contrib
 ```
