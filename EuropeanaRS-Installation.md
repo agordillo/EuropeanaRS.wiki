@@ -280,4 +280,6 @@ rails s
 
 Check that it is working with a web browser by opening <a href="http://localhost:3000">http://localhost:3000</a>.   
 Remember that you can log in using the _demo_ user (email 'demo@europeanars.com' and password 'demonstration').  
-  
+
+&nbsp;  
+[[/images/europeanars.png]]
