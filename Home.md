@@ -10,4 +10,4 @@ EuropeanaRS is an open source Hybrid Learning Object Recommender System based on
 * EuropeanaRS API
 * EuropeanaRS API JavaScript library
 * EuropeanaRS Search API
-* FAQ
+* [FAQ](https://github.com/agordillo/EuropeanaRS/wiki/FAQ)
