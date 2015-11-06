@@ -14,13 +14,13 @@ In the following table, the main parameters admited by the API are described:
 
 | Param        | Description        | Default Value |  Value example |
 |:-------------:|:-------------:|:-----:|:-----:|
-| _api_key_ | API Key of the application accesing the API. | _-_ | _YoQ6xkBNhzsGfngbCmAz_ |
-| _private_key_ | . | _-_ | __ |
-| _n_ | . | _-_ | __ |
-| _query_ | . | _-_ | __ |
-| _lo_profile_ | . | _-_ | __ |
-| _user_profile_ | . | _-_ | __ |
-| _settings_ | . | _-_ | __ |
+| _api_key_ | API Key of the application accesing the API. Allows to identify the application. **It's a mandatory field**. | _""_ | _YoQ6xkBNhzsGfngbCmAz_ |
+| _private_key_ | Private Key of the application accesing the API. Although this key is not required for requesting recommendations, it is necessary for other methods of the API related with user management. See [EuropeanaRS Users API]() for more information. | _""_ | _gGGknfgk2QjtP5fGsmey_ |
+| _n_ | The number of recommendations to be generated. The maximum n value will be determined by each EuropeanaRS instance. Default maximum value is 15000. | _10_ | _60_ |
+| _query_ | Search terms used to filter Learning Objects to be recommended. | _""_ | _maths_ |
+| _lo_profile_ | If a Learning Object Profile is provided, EuropeanaRS will be able to recommend other resources similar to the specified resource. See Learning Object Profiles for more information. | _{}_ | __ |
+| _user_profile_ | If a User Profile is provided, EuropeanaRS will be able to personalize the recommendations taken into account that user. See User Profiles for more information. | _{}_ | __ |
+| _settings_ | Several settings exists in order to specify the way in which EuropeanaRS generate the recommendations: source databases to consult, weights, filters, recommendations strategies, etc. See Recommendation Settings for more information. | _{}_ | __ |
 
 &nbsp;   
 
