@@ -8,6 +8,7 @@
 4. <a href="#query_syntax">Query Syntax</a>
   1. <a href="#los">Learning Object Profiles</a>
   2. <a href="#users">User Profiles</a>
+  3. <a href="#settings">Recommendation Settings</a> 
 5. <a href="#response">Response Information</a>
 6. <a href="#results">Understanding the Results</a>
 7. <a href="#example">Web Application Example</a>
@@ -52,9 +53,9 @@ In the following table, the main parameters admited by the API are described:
 | _private_key_ | Private Key of the application accesing the API. Although this key is not required for requesting recommendations, it is necessary for other secondary methods of the API related with user management. See [EuropeanaRS Users API]() for more information. | _""_ | _gGGknfgk2QjtP5fGsmey_ |
 | _n_ | The number of recommendations to be generated. The maximum n value will be determined by each EuropeanaRS instance. Default maximum value is 15000. | _10_ | _60_ |
 | _query_ | Search terms used to filter Learning Objects to be recommended. | _""_ | _maths_ |
-| _lo_profile_ | If a Learning Object Profile is provided, EuropeanaRS will be able to recommend other resources similar to the specified resource. See Learning Object Profiles for more information. | _{}_ | __ |
-| _user_profile_ | If a User Profile is provided, EuropeanaRS will be able to personalize the recommendations taken into account that user. See User Profiles for more information. | _{}_ | __ |
-| _settings_ | Several settings exists in order to specify the way in which EuropeanaRS generate the recommendations: source databases to consult, weights, filters, recommendations strategies, etc. See Recommendation Settings for more information. | _{}_ | __ |
+| _lo_profile_ | If a Learning Object Profile is provided, EuropeanaRS will be able to recommend other resources similar to the specified resource. See <a href="#los">Learning Object Profiles</a> for more information. | _{}_ | __ |
+| _user_profile_ | If a User Profile is provided, EuropeanaRS will be able to personalize the recommendations taken into account that user. See <a href="#users">User Profiles</a> for more information. | _{}_ | __ |
+| _settings_ | Several settings exists in order to specify the way in which EuropeanaRS generate the recommendations: source databases to consult, weights, filters, recommendations strategies, etc. See <a href="#settings">Recommendation Settings</a> for more information. | _{}_ | __ |
 
 &nbsp;  
 
@@ -77,6 +78,45 @@ The following table lists all the default available fields for a Learning Object
 | _url_ | The URL to access the Learning Object. | _"http://www.europeana.eu/portal/record/9200385"_ |
 | _thumbnail_url_ | A picture or thumbnail to represent the Learning Object. | _"http://www.europeana.eu/portal/record/9200385"_ |
   
+&nbsp;  
+  
+### 
+### <a name="users">User Profiles</a>
+### 
+A User Profile represents a User through a set of metadata fields.  
+If a User Profile is provided to the API in the _user_profile_ key, EuropeanaRS will be able to personalize the Learning Object recommendations taken into account that user.  
+The following table lists all the default available fields for a User Profile:   
+
+| Field        | Description        |  Value example |
+|:-------------:|:-------------:|:-----:|:-----:|
+| _language_ | The language of the User according to the [ISO 639](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) standard. | _"es"_ |
+| _los_ | A JSON array (in string format) containing a list of Learning Object Profiles liked or visited by the user in the past. | _'[{"resource_type":"TEXT","title":"South Wales daily news - 1895-07-30","description":"Began with issue for: No. 1 (7 Feb. 1872).","language":"en","year":1895}]'_ |  
+
+&nbsp;   
+
+### 
+### <a name="settings">Recommendation Settings</a>
+### 
+There are several settings that can be specified (or overridden) in order to change the way in which EuropeanaRS generate the recommendations of Learning Objects.  
+The use of custom settings allows to obtain suitable recommendations for our specific scenario of use.  
+Take into account that the default values of these settings depend on the EuropeanaRS instance to which the recommendations are requested. The settings not specified in the API call will get automatically the default value defined by the instance.  
+The following table lists all the settings that can be specified when requesting recommendations to the EuropeanaRS API:   
+
+| Setting        | Description         |  Default example |  Value example |
+|:-------------:|:-------------:|:-----:|:-----:|
+| _database_ | The database from which request Learning Objects to generate the recommendations. | _"EuropeanaRS"_ | _"Europeana"_ |
+| _europeanars_database_ | . | _""_ | _""_ |
+| _europeana_database_ | . | _""_ | _""_ |
+| _preselection_filter_resource_type_ | . | _""_ | _""_ |
+| _preselection_filter_languages_ | . | _""_ | _""_ |
+| _rs_weights_ | . | _""_ | _""_ |
+| _los_weights_ | . | _""_ | _""_ |
+| _us_weights_ | . | _""_ | _""_ |
+| _rs_filters_ | . | _""_ | _""_ |
+| _los_filters_ | . | _""_ | _""_ |
+| _us_filters_ | . | _""_ | _""_ |
+
+
 &nbsp;   
 
 ## 
