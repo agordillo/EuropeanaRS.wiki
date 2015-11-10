@@ -29,7 +29,7 @@ This documentation belongs to the **version 1.0** of the EuropeanaRS API.
 
 The EuropeanaRS API supports a basic authentication mechanism based on a pair of application keys: public key and private key.    
 When using the EuropeanaRS API, every call must be provided with a special authentication parameter _api_key_. The value of this parameter should be the public key of the application that tries to use the API.  
-Some secondary methods of the API, like the ones belonging to the [EuropeanaRS Users API](), may also require the private key of the application. In these cases, the key should be provided in the _private_key_ parameter. See <a href="#get_api_key">how to get an API Key</a>.
+Some secondary methods of the API, like the ones belonging to the [EuropeanaRS Users API](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API), may also require the private key of the application. In these cases, the key should be provided in the _private_key_ parameter. See <a href="#get_api_key">how to get an API Key</a>.
 
 ## 
 ## <a name="get_api_key">How to get an API Key</a>
@@ -46,15 +46,15 @@ Several API Keys can be created with the same user for different applications.
 The access point of the EuropeanaRS API is **/api**. So, for the Europeana instance http://europeanars.global.dit.upm.es, the EuropeanaRS API is available at **http://europeanars.global.dit.upm.es/api**.  
 At this same URL, the main and default method of the EuropeanaRS API to request Learning Object recommendations is available. Other secondary methods of the API are covered in other documents.  
 
-In the following table, the main parameters admited by the API are described:  
+In the following table, the main parameters admitted by the API are described:  
 
 | Param        | Description        | Default Value |  Value example |
 |:-------------:|:-------------:|:-----:|:-----:|
-| _api_key_ | Public Key (i.e API Key) of the application accesing the API. Allows to identify the application. **It's a mandatory field**. | _""_ | _YoQ6xkBNhzsGfngbCmAz_ |
-| _private_key_ | Private Key of the application accesing the API. Although this key is not required for requesting recommendations, it is necessary for other secondary methods of the API related with user management. See [EuropeanaRS Users API]() for more information. | _""_ | _gGGknfgk2QjtP5fGsmey_ |
+| _api_key_ | Public Key (i.e. API Key) of the application accessing the API. Allows to identify the application. **It's a mandatory field**. | _""_ | _YoQ6xkBNhzsGfngbCmAz_ |
+| _private_key_ | Private Key of the application accessing the API. Although this key is not required for requesting recommendations, it is necessary for other secondary methods of the API related with user management. See [EuropeanaRS Users API](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API) for more information. | _""_ | _gGGknfgk2QjtP5fGsmey_ |
 | _n_ | The number of recommendations to be generated. The maximum n value will be determined by each EuropeanaRS instance. Default maximum value is 15000. | _10_ | _60_ |
 | _query_ | Search terms used to filter Learning Objects to be recommended. | _""_ | _maths_ |
-| _lo_profile_ | If a Learning Object Profile is provided, EuropeanaRS will be able to recommend other resources similar to the specified resource. See <a href="#los">Learning Object Profiles</a> for more information. | _{}_ | __ |
+| _lo_profile_ | If a Learning Object Profile is provided, EuropeanaRS will be able to recommend other resources similar to the specified one. See <a href="#los">Learning Object Profiles</a> for more information. | _{}_ | __ |
 | _user_profile_ | If a User Profile is provided, EuropeanaRS will be able to personalize the recommendations taken into account that user. See <a href="#users">User Profiles</a> for more information. | _{}_ | __ |
 | _settings_ | Several settings exists in order to specify the way in which EuropeanaRS generate the recommendations: source databases to consult, weights, filters, recommendations strategies, etc. See <a href="#settings">Recommendation Settings</a> for more information. | _{}_ | __ |
 
@@ -64,7 +64,7 @@ In the following table, the main parameters admited by the API are described:
 ### <a name="los">Learning Object Profiles</a>
 ### 
 A Learning Object Profile represents a Learning Object through a set of metadata fields.  
-If a Learning Object Profile is provided to the API in the _lo_profile_ key, EuropeanaRS will be able to recommend other resources similar to the specified resource.  
+If a Learning Object Profile is provided to the API in the _lo_profile_ key, EuropeanaRS will be able to recommend other resources similar to the specified one.  
 The following table lists all the default available fields for a Learning Object Profile:   
 
 | Field        | Description        |  Value example |
@@ -75,9 +75,9 @@ The following table lists all the default available fields for a Learning Object
 | _language_ | The language of the Learning Object according to the [ISO 639](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) standard. | _"en"_ |
 | _year_ | The year in which the Learning Object was created. In the case of digitalized resources, this param refers to the year in which the original resource was authored. | _"1895"_ |
 | _repository_ | The repository to which the Learning Object belongs. | _"Europeana"_ |
-| _id_repository_ | A string containing the identifier of the Learning Object within the scope of the repository indicated in the _repository_ key. | _""/9200385/BibliographicResource_3000117394576""_ |
-| _url_ | The URL to access the Learning Object. | _"http://www.europeana.eu/portal/record/9200385"_ |
-| _thumbnail_url_ | A picture or thumbnail to represent the Learning Object. | _"http://www.europeana.eu/portal/record/9200385"_ |
+| _id_repository_ | A string containing the identifier of the Learning Object within the scope of the repository indicated in the _repository_ key. | _"/9200385/BibliographicResource_4576"_ |
+| _url_ | The URL to access the Learning Object. | _"http://www.europeana.eu/ record/9200385"_ |
+| _thumbnail_url_ | A picture or thumbnail to represent the Learning Object. | _"http://www.europeana.eu/ record/9200385.png"_ |
   
 &nbsp;  
   
@@ -108,8 +108,8 @@ The following table lists all the settings that can be specified when requesting
 | _database_ | The database from which request Learning Objects to generate the recommendations. Accepted values: _"EuropeanaRS"_ (internal database of the EuropeanaRS instance), "Europeana" (official Europeana repository), "All". | _"EuropeanaRS"_ | _"Europeana"_ |
 | _europeanars_database_ | Settings applied when requesting Learning Objects from EuropeanaRS. Its a key-value hash. The key _preselection_size_ specifies the number of Learning Objects to be retrieved by the search engine in the preselection phase.  | _{}_ | _{preselection_size: 500}_ |
 | _europeana_database_ | Settings applied when requesting Learning Objects from the Europeana official repository. Its a key-value hash. The key _preselection_size_ specifies the number of Learning Objects to be retrieved from Europeana in the preselection phase. The key _query_ is another hash that allows to specify some params of the query performed using the Europeana Search API. Currently, the params _skos_concept_ and _type_ are supported. You can read the [Europeana Search API documentation](http://labs.europeana.eu/api/search) for more information about these params. | _{}_ | _{preselection_size: 500}_ |
-| _preselection_filter_resource_type_ | Filter Learning Objects by type on the preselection. If _"true"_, only resources of the same type will be recommended when a Learning Object profile is specified. | _"true"_ | _"false"_ |
-| _preselection_filter_languages_ | Filter Learning Objects by language on the preselection. If _"true"_, only resources with a language matching the User or Learning Object profile will be recommended (in case the profiles are specified). | _"true"_ | _"false"_ |
+| _preselection_filter__ resource_type_ | Filter Learning Objects by type on the preselection. If _"true"_, only resources of the same type will be recommended when a Learning Object profile is specified. | _"true"_ | _"false"_ |
+| _preselection_filter__ languages_ | Filter Learning Objects by language on the preselection. If _"true"_, only resources with a language matching the User or Learning Object profile will be recommended (in case the profiles are specified). | _"true"_ | _"false"_ |
 | _rs_weights_ | Allows to specify custom general weights for the Recommender System. That is, weights for calculating final scores. | _{los_score: 0.4, us_score: 0.4, quality_score: 0.1, popularity_score: 0.1}_ | _-_ |
 | _los_weights_ | Allows to specify custom weights for calculating Learning Object Profile Similarity (i.e. similarity between Learning Objects). | _{title: 0.2, description: 0.15, language: 0.5, year: 0.15}_ | _-_ |
 | _us_weights_ | Allows to specify custom weights for calculating User Profile Similarity (i.e. similarity between Learning Objects and Users). | _{language:0.5, los:0.5}_ | _-_ |
