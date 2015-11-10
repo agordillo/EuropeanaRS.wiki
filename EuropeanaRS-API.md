@@ -11,7 +11,8 @@
   3. <a href="#settings">Recommendation Settings</a> 
 5. <a href="#response">Response Information</a>
 6. <a href="#results">Understanding the Results</a>
-7. <a href="#example">Web Application Example</a>
+7. <a href="#js">JavaScript library for EuropeanaRS API</a>
+8. <a href="#example">Web Application Example</a>
   
 
 ##
@@ -153,13 +154,22 @@ The following HTTP status codes are returned:
 The _results_ field in the response provided by the EuropeanaRS API is an array containing all the all the generated recommendations. Each result is a JSON object representing a Learning Object Profile.  
 The <a href="#los">Learning Object Profiles section </a> describes the main fields that can be encountered in a Learning Object Profile. 
 
+
+&nbsp; 
+
+## 
+## <a name="js">JavaScript library for EuropeanaRS API</a>
+##
+In order to facilitate third-party web applications to use the EuropeanaRS API a lightweight JavaScript library is provided. By using this JS library, the EuropeanaRS API can be called with a few lines of code. [Here](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API-JavaScript-library) you can read more information about the [EuropeanaRS API JavaScript library](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API-JavaScript-library). 
+Furthermore, there is a fully web application example showing how to use the EuropeanaRS API. Next section describes it in detail.  
+
 &nbsp;   
 
 ## 
 ## <a name="example">Web Application Example</a>
 ## 
 
-EuropeanaRS provides a simple web application as an example of usage of the EuropeanaRS API. This web application consists of a HTML file with some JavaScript and CSS code. It is available on the EuropeanaRS repository at [https://github.com/agordillo/EuropeanaRS/blob/master/extras/sampleApp_API/index.html](https://github.com/agordillo/EuropeanaRS/blob/master/extras/sampleApp_API/index.html). To try it, just open the _index.html_ file with a web browser. This application has been developed to orientate and help third-party applications to use the EuropeanaRS API.
+EuropeanaRS provides a simple web application as an example of usage of the EuropeanaRS API. This web application consists of a HTML file with some JavaScript (including the [EuropeanaRS API JavaScript library](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API-JavaScript-library)) and CSS code. It is available on the EuropeanaRS repository at [https://github.com/agordillo/EuropeanaRS/blob/master/extras/sampleApp_API/index.html](https://github.com/agordillo/EuropeanaRS/blob/master/extras/sampleApp_API/index.html). To try it, just open the _index.html_ file with a web browser. This application has been developed to orientate and help third-party applications to use the EuropeanaRS API.
 &nbsp;  
 
 [[/images/europeanars_demo.png]]  
