@@ -102,20 +102,19 @@ The use of custom settings allows to obtain suitable recommendations for our spe
 Take into account that the default values of these settings depend on the EuropeanaRS instance to which the recommendations are requested. The settings not specified in the API call will get automatically the default value defined by the instance.  
 The following table lists all the settings that can be specified when requesting recommendations to the EuropeanaRS API:   
 
-| Setting        | Description         |  Default example |  Value example |
+| Setting        | Description         |  Default value |  Value example |
 |:-------------:|:-------------:|:-----:|:-----:|
-| _database_ | The database from which request Learning Objects to generate the recommendations. | _"EuropeanaRS"_ | _"Europeana"_ |
-| _europeanars_database_ | . | _""_ | _""_ |
-| _europeana_database_ | . | _""_ | _""_ |
-| _preselection_filter_resource_type_ | . | _""_ | _""_ |
-| _preselection_filter_languages_ | . | _""_ | _""_ |
-| _rs_weights_ | . | _""_ | _""_ |
-| _los_weights_ | . | _""_ | _""_ |
-| _us_weights_ | . | _""_ | _""_ |
-| _rs_filters_ | . | _""_ | _""_ |
-| _los_filters_ | . | _""_ | _""_ |
-| _us_filters_ | . | _""_ | _""_ |
-
+| _database_ | The database from which request Learning Objects to generate the recommendations. Accepted values: _"EuropeanaRS"_ (internal database of the EuropeanaRS instance), "Europeana" (official Europeana repository), "All". | _"EuropeanaRS"_ | _"Europeana"_ |
+| _europeanars_database_ | Settings applied when requesting Learning Objects from EuropeanaRS. Its a key-value hash. The key _preselection_size_ specifies the number of Learning Objects to be retrieved by the search engine in the preselection phase.  | _{}_ | _{preselection_size: 500}_ |
+| _europeana_database_ | Settings applied when requesting Learning Objects from the Europeana official repository. Its a key-value hash. The key _preselection_size_ specifies the number of Learning Objects to be retrieved from Europeana in the preselection phase. The key _query_ is another hash that allows to specify some params of the query performed using the Europeana Search API. Currently, the params _skos_concept_ and _type_ are supported. You can read the [Europeana Search API documentation](http://labs.europeana.eu/api/search) for more information about these params. | _{}_ | _{preselection_size: 500}_ |
+| _preselection_filter_resource_type_ | Filter Learning Objects by type on the preselection. If _"true"_, only resources of the same type will be recommended when a Learning Object profile is specified. | _"true"_ | _"false"_ |
+| _preselection_filter_languages_ | Filter Learning Objects by language on the preselection. If _"true"_, only resources with a language matching the User or Learning Object profile will be recommended (in case the profiles are specified). | _"true"_ | _"false"_ |
+| _rs_weights_ | Allows to specify custom general weights for the Recommender System. That is, weights for calculating final scores. | _{los_score: 0.4, us_score: 0.4, quality_score: 0.1, popularity_score: 0.1}_ | _-_ |
+| _los_weights_ | Allows to specify custom weights for calculating Learning Object Profile Similarity (i.e. similarity between Learning Objects). | _{title: 0.2, description: 0.15, language: 0.5, year: 0.15}_ | _-_ |
+| _us_weights_ | Allows to specify custom weights for calculating User Profile Similarity (i.e. similarity between Learning Objects and Users). | _{language:0.5, los:0.5}_ | _-_ |
+| _rs_filters_ | Allows to specify custom general filters that operate over final scores. | _{los_score: 0, us_score: 0, quality_score: 0, popularity_score: 0}_ | _{quality_score: 0.1}_ |
+| _los_filters_ | Allows to specify custom filters that operate over Learning Object Profile Similarity scores. | _{title: 0, description: 0, language: 0, year: 0}_ | _{title: 0.1}_ |
+| _us_filters_ | Allows to specify custom filters that operate over User Profile Similarity scores. | _{language:0, los:0}_ | _{language:1}_ | 
 
 &nbsp;   
 
