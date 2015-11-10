@@ -22,7 +22,7 @@ It can be used by third-party applications to obtain recommendations from a Euro
 This documentation belongs to the **version 1.0** of the EuropeanaRS API.  
   
 ## 
-## <a name="authentication>Authentication</a>
+## <a name="authentication">Authentication</a>
 ## 
 
 The EuropeanaRS API supports a basic authentication mechanism based on a pair of application keys: public key and private key.    
