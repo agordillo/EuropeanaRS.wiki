@@ -2,11 +2,30 @@
 ## EuropeanaRS API JavaScript library (1.0)
 ##  
 
+ 1. <a href="#intro">Introduction</a>
+ 2. <a href="#start">Getting Started</a>
+     1. <a href="#download">Download</a>
+     2. <a href="#init">Initialize the library</a>
+     3. <a href="#build_data">Build the data for the API call</a>
+     4. <a href="#call_api">Call the API</a>
+ 3. <a href="#methods">API Methods</a> 
+ 4. <a href="#examples">Examples</a> 
+  
+##
+# <a name="introduction">Introduction</a>
+##  
+
 **EuropeanaRS API JavaScript library** is a lightweight JavaScript library provided to facilitate third-party web applications the usage of the [EuropeanaRS API](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API), which allows performing cross-domain requests of Learning Object recommendations based on contextual information, user profiles and customized settings.  
 This documentation belongs to the version **1.0** of the EuropeanaRS API JavaScript library.  
+  
 
 ##
-## <a name="download">1. Import the JavaScript library</a>
+# <a name="start">Getting started</a>
+## 
+
+
+##
+### <a name="download">1. Import the JavaScript library</a>
 ## 
 
 The javascript library is available at [https://github.com/agordillo/EuropeanaRS/blob/master/extras/europeanars_v1.js](https://github.com/agordillo/EuropeanaRS/blob/master/extras/europeanars_v1.js). We recommend to download it and import it in your html page from a local file: 
@@ -16,7 +35,7 @@ The javascript library is available at [https://github.com/agordillo/EuropeanaRS
 ``` 
 
 ##
-## <a name="init">2. Initialize the library</a>
+### <a name="init">2. Initialize the library</a>
 ## 
 
 Then we have to initialize the library calling the _init_ method, and providing the API_KEY (i.e. public key) and PRIVATE_KEY of our application, and the API_URL (i.e. the API endpoint of the EuropeanaRS instance we want to use).
@@ -28,7 +47,7 @@ Then we have to initialize the library calling the _init_ method, and providing 
 ``` 
 
 ##
-## <a name="build_data">3. Build the data for the API call</a>
+### <a name="build_data">3. Build the data for the API call</a>
 ## 
 
 Before calling the API for requesting recommendations, we should build the data.
@@ -64,7 +83,7 @@ Before calling the API for requesting recommendations, we should build the data.
 ``` 
 
 ##
-## <a name="call_api">4. Call the API</a>
+### <a name="call_api">4. Call the API</a>
 ## 
 
 Finally, call the API with the data previously built.
@@ -77,3 +96,23 @@ Finally, call the API with the data previously built.
     });
 ``` 
 
+##
+# <a name="methods">API Methods</a>
+##  
+
+The following methods, which can be called through the **EuropeanaRS_API** javascript object, are available in the EuropeanaRS API JavaScript library:  
+
+| Method        | Description        | Params |
+|:-------------:|:-------------:|:-----:|
+| _callAPI_ | Call the main method of the EuropeanaRS API to request recommendations. | Parameters are described [here](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API#query_syntax). |
+| _createUser_ | Allows a web application to create a user profile using the EuropeanaRS Users API. | Parameters are described [here](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API). |
+| _updateUser_ | Allows a web application to update a user profile using the EuropeanaRS Users API. | Parameters are described [here](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API). |
+| _deleteUser_ | Allows a web application to delete a user profile using the EuropeanaRS Users API. | Parameters are described [here](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API). |
+| _getSettings_ | Get the settings of the EuropeanaRS API JavaScript instance. | - |
+
+##
+# <a name="examples">Examples</a>
+##  
+
+In the following folder [https://github.com/agordillo/EuropeanaRS/tree/master/extras/sampleApp_API](https://github.com/agordillo/EuropeanaRS/tree/master/extras/sampleApp_API) of the EuropeanaRS repository there are some examples that shows different ways of using the EuropeanaRS API JavaScript library. 
+Furthermore, there is a [fully web application example](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API#example) showing how to use the EuropeanaRS API.
