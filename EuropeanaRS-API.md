@@ -126,9 +126,23 @@ Responses are delivered in JSON format. The delivered JSON object has several fi
 
 | Field | General description |
 |:-------------:|:-------------:|
-| _total_results_ | The total number of recommendations. |
-| _results_ | An array containing all the recommendations. |
+| _app_key_ | Public Key of the application that preforms the EuropeanaRS API call. |
+| _params_ | The params and settings used for EuropeanaRS to generate the recommendations. Basically, these are the original params sent to the API after parsing and sanitizing. |
+| _total_results_ | The total number of delivered recommendations. |
+| _results_ | An array containing all the recommendations (i.e. all the Learning Objects to be recommended). |
 
+## 
+## <a name="errors">Error on responses</a>
+## 
+
+An error during processing of an API call is reported by a relevant HTTP status code.  
+The following HTTP status codes are returned:  
+
+| HTTP Status Code | Description |
+|:-------------:|:-------------:|
+| 200 | The request was executed successfully. |
+| 401 | Authentication credentials (_app_key_ and/or _private_key_) were missing or authentication failed. |
+| 500 | Internal Server Error. Something has gone wrong, feel free to tell us by [raising an issue](https://github.com/agordillo/EuropeanaRS/issues). |
 
 &nbsp;   
 
@@ -137,12 +151,7 @@ Responses are delivered in JSON format. The delivered JSON object has several fi
 ## 
 
 The _results_ field in the response provided by the EuropeanaRS API is an array containing all the all the generated recommendations. Each result is a JSON object representing a Learning Object Profile.  
-The following table summarizes the main fields that can be encountered in a Learning Object Profile.  
-
-| Field | General description | Value example |
-|:-------------:|:-------------:|:-----:|:-----------:|
-| _title_ | Title of the resource. | __ |
-
+The <a href="#los">Learning Object Profiles section </a> describes the main fields that can be encountered in a Learning Object Profile. 
 
 &nbsp;   
 
