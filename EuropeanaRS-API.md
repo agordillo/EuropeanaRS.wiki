@@ -11,8 +11,9 @@
   3. <a href="#settings">Recommendation Settings</a> 
 5. <a href="#response">Response Information</a>
 6. <a href="#results">Understanding the Results</a>
-7. <a href="#js">JavaScript library for EuropeanaRS API</a>
-8. <a href="#example">Web Application Example</a>
+7. <a href="#users_api">Handling Users</a>
+8. <a href="#js">JavaScript library for EuropeanaRS API</a>
+9. <a href="#example">Web Application Example</a>
   
 
 ##
@@ -106,8 +107,8 @@ The following table lists all the settings that can be specified when requesting
 | Setting        | Description         |  Default value |  Value example |
 |:-------------:|:-------------:|:-----:|:-----:|
 | _database_ | The database from which request Learning Objects to generate the recommendations. Accepted values: _"EuropeanaRS"_ (internal database of the EuropeanaRS instance), "Europeana" (official Europeana repository), "All". | _"EuropeanaRS"_ | _"Europeana"_ |
-| _europeanars__ _database_ | Settings applied when requesting Learning Objects from EuropeanaRS. Its a key-value hash. The key _preselection_size_ specifies the number of Learning Objects to be retrieved by the search engine in the preselection phase.  | _{}_ | _{preselection_size: 500}_ |
-| _europeana__ _database_ | Settings applied when requesting Learning Objects from the Europeana official repository. Its a key-value hash. The key _preselection_size_ specifies the number of Learning Objects to be retrieved from Europeana in the preselection phase. The key _query_ is another hash that allows to specify some params of the query performed using the Europeana Search API. Currently, the params _skos_concept_ and _type_ are supported. You can read the [Europeana Search API documentation](http://labs.europeana.eu/api/search) for more information about these params. | _{}_ | _{preselection_size: 500}_ |
+| _europeanars__ _database_ | Settings applied when requesting Learning Objects from EuropeanaRS. It's a key-value hash. The key _preselection_size_ specifies the number of Learning Objects to be retrieved by the search engine in the preselection phase.  | _{}_ | _{preselection_size: 500}_ |
+| _europeana__ _database_ | Settings applied when requesting Learning Objects from the Europeana official repository. It's a key-value hash. The key _preselection_size_ specifies the number of Learning Objects to be retrieved from Europeana in the preselection phase. The key _query_ is another hash that allows to specify some params of the query performed using the Europeana Search API. Currently, the params _skos_concept_ and _type_ are supported. You can read the [Europeana Search API documentation](http://labs.europeana.eu/api/search) for more information about these params. | _{}_ | _{preselection_size: 500}_ |
 | _preselection_filter__ _resource_type_ | Filter Learning Objects by type on the preselection. If _"true"_, only resources of the same type will be recommended when a Learning Object profile is specified. | _"true"_ | _"false"_ |
 | _preselection_filter__ _languages_ | Filter Learning Objects by language on the preselection. If _"true"_, only resources with a language matching the User or Learning Object profile will be recommended (in case the profiles are specified). | _"true"_ | _"false"_ |
 | _rs_weights_ | Allows to specify custom general weights for the Recommender System. That is, weights for calculating final scores. | _{los_score: 0.4, us_score: 0.4, quality_score: 0.1, popularity_score: 0.1}_ | _-_ |
@@ -154,8 +155,24 @@ The following HTTP status codes are returned:
 The _results_ field in the response provided by the EuropeanaRS API is an array containing all the all the generated recommendations. Each result is a JSON object representing a Learning Object Profile.  
 The <a href="#los">Learning Object Profiles section </a> describes the main fields that can be encountered in a Learning Object Profile. 
 
+&nbsp;
+
+## 
+## <a name="users_api">Handling Users</a>
+## 
+
+EuropeanaRS provides some utilities for web applications to facilitate them the user management.  
+Instead of sending the user profile (through the _user_profile_ key) in each request to the EuropeanaRS API, it's also possible to send just a _user_id_ key with the identifier of the user within the scope of the application performing the request:  
+
+| Param        | Description        | Default Value |  Value example |
+|:-------------:|:-------------:|:-----:|:-----:|
+| _user_id_ | A string containing the identifier of the user within the scope of the application performing the request. | _-_ | _266_ |  
+
+This approach is only useful if the profile of that user has been previously stored.  
+If the key _user_profile_ is provided in combination with the _user_id_ key, EuropeanaRS will store the user profile for future requests. It's also possible for an application to create, update or remove their user profiles using the [EuropeanaRS Users API](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API).
 
 &nbsp; 
+ 
 
 ## 
 ## <a name="js">JavaScript library for EuropeanaRS API</a>
