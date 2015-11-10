@@ -34,6 +34,8 @@ The javascript library is available at [https://github.com/agordillo/EuropeanaRS
 <script src="/js/europeanars_v1.js"></script>
 ``` 
 
+Besides, **[jQuery](https://jquery.com/) 1.5+** is required. So, we have to import it as well.  
+
 ##
 ### <a name="init">2. Initialize the library</a>
 ## 
@@ -42,7 +44,7 @@ Then we have to initialize the library calling the _init_ method, and providing 
 
 ```html
 <script type="text/javascript">
-  EuropeanaRS_API.init({debug: true, API_KEY: "demonstration", PRIVATE_KEY: "demonstration", API_URL: "http://localhost:3000/api/"});
+  EuropeanaRS_API.init({debug: false, API_KEY: "demonstration", PRIVATE_KEY: "demonstration", API_URL: "http://localhost:3000/api/"});
 </script>
 ``` 
 
@@ -56,7 +58,7 @@ Before calling the API for requesting recommendations, we should build the data.
     var data = {};
     data["n"] = 20; //Request 20 Learning Objects (LOs)
 
-    //Request similar LOs to the following:
+    //Request Learning Objects similar to the following:
     data["lo_profile"] = {};
     data["lo_profile"]["resource_type"] = "TEXT";
     data["lo_profile"]["title"] = "South Wales daily news - 1895-07-30";
@@ -104,10 +106,10 @@ The following methods, which can be called through the **EuropeanaRS_API** javas
 
 | Method        | Description        | Params |
 |:-------------:|:-------------:|:-----:|
-| _callAPI_ | Call the main method of the EuropeanaRS API to request recommendations. | Parameters are described [here](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API#query_syntax). |
-| _createUser_ | Allows a web application to create a user profile using the EuropeanaRS Users API. | Parameters are described [here](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API). |
-| _updateUser_ | Allows a web application to update a user profile using the EuropeanaRS Users API. | Parameters are described [here](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API). |
-| _deleteUser_ | Allows a web application to delete a user profile using the EuropeanaRS Users API. | Parameters are described [here](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API). |
+| _callAPI_ | Call the main method of the [EuropeanaRS API](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API) to request recommendations. | Parameters are described [here](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API#query_syntax). |
+| _createUser_ | Allows a web application to create a user profile using the [EuropeanaRS Users API](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API). | Parameters are described [here](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API). |
+| _updateUser_ | Allows a web application to update a user profile using the [EuropeanaRS Users API](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API). | Parameters are described [here](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API). |
+| _deleteUser_ | Allows a web application to delete a user profile using the [EuropeanaRS Users API](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API). | Parameters are described [here](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-Users-API). |
 | _getSettings_ | Get the settings of the EuropeanaRS API JavaScript instance. | - |
 
 ##
