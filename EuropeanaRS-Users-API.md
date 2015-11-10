@@ -21,23 +21,18 @@ This documentation belongs to the **version 1.0** of the EuropeanaRS API.
 
 
 ##
-# <a name="methods">Methods</a>
+# <a name="methods">Methods and Query Syntax</a>
 ##  
 
 The access point of the EuropeanaRS Users API is **/api/app_users**. So, for the Europeana instance http://europeanars.global.dit.upm.es, the EuropeanaRS Users API is available at **http://europeanars.global.dit.upm.es/api/app_users**.    
-Basically, it's a REST API which allows applications to create, update and delete user profiles.
-The following methods are available:  
-
-
-##
-# <a name="methods">Methods</a>
-##  
+Basically, it's a REST API which allows applications to create, update and delete user profiles.  
+The following methods are available:   
 
 | Method        | Description        | Params |
 |:-------------:|:-------------:|:-----:|
 | _POST /api/app_users/_ | Create a user profile. | _user_id_: specifies the identifier of the user within the scope of the calling application.<br/> _user_profile_: contains the profile of the user to be saved. See [User Profiles](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API#users) for more information about the fields that conform a user profile. |
-| _PUT /api/app_users/:id_ | Update a user profile. | _user_id_: specifies the identifier of the user within the scope of the calling application.<br/> _user_profile_: if provided, the existing user profile will be updated with the new content.<br/> _feedback_: update the existing user profile based on user feedback. See <a href="#feedback">Feedback</a> for details. |
-| _/app_users/_ | . | __ .|
+| _PUT /api/app_users/:id_ | Update the user profile with _user_id_=:id. | _user_id_: specifies the identifier of the user within the scope of the calling application.<br/> _user_profile_: if provided, the existing user profile will be updated with the new content.<br/> _feedback_: update the existing user profile based on user feedback. See <a href="#feedback">Feedback</a> for details.<br/> If both _user_profile_ and _feedback_ are provided, first the user profile is updated/replaced with the new contents from _user_profile_, and after that the user profile is updated again based on the feedback. |
+| _DELETE /api/app_users/:id_ | Delete the user profile with _user_id_=:id. | _user_id_: specifies the identifier of the user within the scope of the calling application.|
 
 ##
 # <a name="feedback">Feedback</a>
