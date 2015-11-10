@@ -1,5 +1,20 @@
 ##
-# Introduction
+# EuropeanaRS API (1.0)
+##  
+
+1. <a href="#introduction">Introduction</a>.
+2. <a href="#authentication">Authentication</a>.
+3. <a href="#get_api_key">How to get an API Key</a>.
+4. <a href="#query_syntax">Query Syntax</a>.
+  1. <a href="#los">Learning Object Profiles</a>.
+  2. <a href="#users">User Profiles</a>.
+5. <a href="#response">Response Information</a>.
+6. <a href="#results">Understanding the Results</a>.
+7. <a href="#example">Web Application Example</a>.
+
+
+##
+# <a name="introduction>Introduction</a>
 ##  
 
 **EuropeanaRS API** is a web API that allows performing cross-domain requests of Learning Object recommendations based on contextual information, user profiles and customized settings.  
@@ -7,7 +22,7 @@ It can be used by third-party applications to obtain recommendations from a Euro
 This documentation belongs to the **version 1.0** of the EuropeanaRS API.  
 
 ## 
-## Authentication
+## <a name="authentication>Authentication</a>
 ## 
 
 The EuropeanaRS API supports a basic authentication mechanism based on a pair of application keys: public key and private key.    
@@ -23,10 +38,11 @@ Several API Keys can be created with the same user for different applications.
 
 
 ## 
-## Query Syntax
+## <a name="query_syntax">Query Syntax</a>
 ## 
 
 The access point of the EuropeanaRS API is **/api**. So, for the Europeana instance http://europeanars.global.dit.upm.es, the EuropeanaRS API is available at **http://europeanars.global.dit.upm.es/api**.  
+At this same URL, the main and default method of the EuropeanaRS API to request Learning Object recommendations is available. Other secondary methods of the API are covered in other documents.  
 
 In the following table, the main parameters admited by the API are described:  
 
@@ -40,10 +56,31 @@ In the following table, the main parameters admited by the API are described:
 | _user_profile_ | If a User Profile is provided, EuropeanaRS will be able to personalize the recommendations taken into account that user. See User Profiles for more information. | _{}_ | __ |
 | _settings_ | Several settings exists in order to specify the way in which EuropeanaRS generate the recommendations: source databases to consult, weights, filters, recommendations strategies, etc. See Recommendation Settings for more information. | _{}_ | __ |
 
+&nbsp;  
+
+### 
+### <a name="los">Learning Object Profiles</a>
+### 
+A Learning Object Profile represents a Learning Object through a set of metadata fields.  
+If a Learning Object Profile is provided to the API in the _lo_profile_ key, EuropeanaRS will be able to recommend other resources similar to the specified resource.  
+The following table lists all the default available fields for a Learning Object Profile:   
+
+| Field        | Description        |  Value example |
+|:-------------:|:-------------:|:-----:|:-----:|
+| _resource_type_ | The type of the Learning Object. Possible values are: _"TEXT"_, _"VIDEO"_, _"SOUND"_, _"IMAGE"_ and _"3D"_. | _"TEXT"_ |
+| _title_ | The title of the Learning Object. | _"South Wales daily news - 1895-07-30"_ |
+| _description_ | The description of the Learning Object. | _"Began with issue for: No. 1 (7 Feb. 1872)."_ |
+| _language_ | The language of the Learning Object according to the [ISO 639](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) standard. | _"en"_ |
+| _year_ | The year in which the Learning Object was created. In the case of digitalized resources, this param refers to the year in which the original resource was authored. | _"1895"_ |
+| _repository_ | The repository to which the Learning Object belongs. | _"Europeana"_ |
+| _id_repository_ | A string containing the identifier of the Learning Object within the scope of the repository indicated in the _repository_ key. | _""/9200385/BibliographicResource_3000117394576""_ |
+| _url_ | The URL to access the Learning Object. | _"http://www.europeana.eu/portal/record/9200385"_ |
+| _thumbnail_url_ | A picture or thumbnail to represent the Learning Object. | _"http://www.europeana.eu/portal/record/9200385"_ |
+  
 &nbsp;   
 
 ## 
-## Response Information
+## <a name="response">Response Information</a>
 ## 
 
 Responses are delivered in JSON format. The delivered JSON object has several fields together with an array which contains all the generated recommendations. The following table lists all these fields:  
@@ -57,7 +94,7 @@ Responses are delivered in JSON format. The delivered JSON object has several fi
 &nbsp;   
 
 ## 
-## Understanding the Results
+## <a name="results">Understanding the Results</a>
 ## 
 
 The _results_ field in the response provided by the EuropeanaRS API is an array containing all the all the generated recommendations. Each result is a JSON object representing a Learning Object Profile.  
@@ -71,7 +108,7 @@ The following table summarizes the main fields that can be encountered in a Lear
 &nbsp;   
 
 ## 
-## Web Application Example
+## <a name="example">Web Application Example</a>
 ## 
 
 EuropeanaRS provides a simple web application as an example of usage of the EuropeanaRS API. This web application consists of a HTML file with some JavaScript and CSS code. It is available on the EuropeanaRS repository at [https://github.com/agordillo/EuropeanaRS/blob/master/extras/sampleApp_API/index.html](https://github.com/agordillo/EuropeanaRS/blob/master/extras/sampleApp_API/index.html). To try it, just open the _index.html_ file with a web browser. This application has been developed to orientate and help third-party applications to use the EuropeanaRS API.
