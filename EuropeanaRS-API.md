@@ -1,26 +1,26 @@
 ##
-# EuropeanaRS API (1.0)
+## EuropeanaRS API (1.0)
 ##  
 
-1. <a href="#introduction">Introduction</a>.
-2. <a href="#authentication">Authentication</a>.
-3. <a href="#get_api_key">How to get an API Key</a>.
-4. <a href="#query_syntax">Query Syntax</a>.
-  1. <a href="#los">Learning Object Profiles</a>.
-  2. <a href="#users">User Profiles</a>.
-5. <a href="#response">Response Information</a>.
-6. <a href="#results">Understanding the Results</a>.
-7. <a href="#example">Web Application Example</a>.
-
+1. <a href="#introduction">Introduction</a>
+2. <a href="#authentication">Authentication</a>
+3. <a href="#get_api_key">How to get an API Key</a>
+4. <a href="#query_syntax">Query Syntax</a>
+  1. <a href="#los">Learning Object Profiles</a>
+  2. <a href="#users">User Profiles</a>
+5. <a href="#response">Response Information</a>
+6. <a href="#results">Understanding the Results</a>
+7. <a href="#example">Web Application Example</a>
+  
 
 ##
-# <a name="introduction>Introduction</a>
+# <a name="introduction">Introduction</a>
 ##  
 
 **EuropeanaRS API** is a web API that allows performing cross-domain requests of Learning Object recommendations based on contextual information, user profiles and customized settings.  
 It can be used by third-party applications to obtain recommendations from a EuropanaRS instance.  
 This documentation belongs to the **version 1.0** of the EuropeanaRS API.  
-
+  
 ## 
 ## <a name="authentication>Authentication</a>
 ## 
