@@ -56,7 +56,7 @@ In the following table, the main parameters admitted by the API are described:
 | _n_ | The number of recommendations to be generated. The maximum n value will be determined by each EuropeanaRS instance. Default maximum value is 15000. | _10_ | _60_ |
 | _query_ | Search terms used to filter Learning Objects to be recommended. | _""_ | _maths_ |
 | _lo_profile_ | If a Learning Object Profile is provided, EuropeanaRS will be able to recommend other resources similar to the specified one. See <a href="#los">Learning Object Profiles</a> for more information. | _{}_ | __ |
-| _user_profile_ | If a User Profile is provided, EuropeanaRS will be able to personalize the recommendations taken into account that user. See <a href="#users">User Profiles</a> for more information. | _{}_ | __ |
+| _user_profile_ | If a User Profile is provided, EuropeanaRS will be able to personalize the recommendations taking into account that user. See <a href="#users">User Profiles</a> for more information. | _{}_ | __ |
 | _settings_ | Several settings exists in order to specify the way in which EuropeanaRS generate the recommendations: source databases to consult, weights, filters, recommendations strategies, etc. See <a href="#settings">Recommendation Settings</a> for more information. | _{}_ | __ |
 
 &nbsp;  
@@ -86,7 +86,7 @@ The following table lists all the default available fields for a Learning Object
 ### <a name="users">User Profiles</a>
 ### 
 A User Profile represents a User through a set of metadata fields.  
-If a User Profile is provided to the API in the _user_profile_ key, EuropeanaRS will be able to personalize the Learning Object recommendations taken into account that user.  
+If a User Profile is provided to the API in the _user_profile_ key, EuropeanaRS will be able to personalize the Learning Object recommendations taking into account that user.  
 The following table lists all the default available fields for a User Profile:   
 
 | Field        | Description        |  Value example |
