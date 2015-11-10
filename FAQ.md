@@ -4,7 +4,7 @@
  1. <a href="#q1"> What is EuropeanaRS and how is it different from Europeana? </a>
  2. <a href="#q2"> Under which license is EuropeanaRS released? Is the source code available? </a>
  3. <a href="#q3"> Which is the latest stable version of EuropeanaRS? </a>
- 5. <a href="#q5"> How can I install and deploy my own EuropeanaRS instance? </a>
+ 5. <a href="#q4"> How can I install and deploy my own EuropeanaRS instance? </a>
 
 
 **********************************************************************
