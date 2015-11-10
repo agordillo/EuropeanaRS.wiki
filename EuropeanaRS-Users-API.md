@@ -13,7 +13,7 @@
 # <a name="introduction">Introduction</a>
 ##  
 
-The **EuropeanaRS Users API** is a web API that allows **third-party applications** to create, update and delete **user profiles** in a EuropeanaRS instance. This way, when the applications use the [EuropeanaRS API](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API) they can identify the user in the API calls just by sending its identifier instead of sending the whole user profile.    
+The **EuropeanaRS Users API** is a web API that allows **third-party applications** to create, update and delete **user profiles** in a EuropeanaRS instance. This way, when the applications use the [EuropeanaRS API](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API) they can identify the user in the API calls just by sending its identifier instead of sending the whole user profile. This API also allows to update user profiles based on the feedback given by the users.  
 
 The reader is supposed to be familiarized with the EuropeanaRS API. If not, we strongly recommended to read the [EuropeanaRS API documentation](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API) with special emphasis in the [user handling](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API#users_api) section. Authentication mechanisms, process to obtain the necessary API keys and basic information and concepts are already described in this guide.    
 
@@ -29,10 +29,10 @@ Basically, it's a REST API which allows applications to create, update and delet
 The following methods are available:   
 
 | Method        | Description        | Params |
-|:-------------:|:-------------:|:-----:|
+|:-------------:|:-------------:|:-----|
 | _POST /api/app_users/_ | Create a user profile. | _user_id_: specifies the identifier of the user within the scope of the calling application.<br/> _user_profile_: contains the profile of the user to be saved. See [User Profiles](https://github.com/agordillo/EuropeanaRS/wiki/EuropeanaRS-API#users) for more information about the fields that conform a user profile. |
-| _PUT /api/app_users/:id_ | Update the user profile with _user_id_=:id. | _user_id_: specifies the identifier of the user within the scope of the calling application.<br/> _user_profile_: if provided, the existing user profile will be updated with the new content.<br/> _feedback_: update the existing user profile based on user feedback. See <a href="#feedback">Feedback</a> for details.<br/> If both _user_profile_ and _feedback_ are provided, first the user profile is updated/replaced with the new contents from _user_profile_, and after that the user profile is updated again based on the feedback. |
-| _DELETE /api/app_users/:id_ | Delete the user profile with _user_id_=:id. | _user_id_: specifies the identifier of the user within the scope of the calling application.|
+| _PUT /api/app_users/:id_ | Update the user profile of the user with identifier _:id_. | _user_id_: specifies the identifier of the user within the scope of the calling application.<br/> _user_profile_: if provided, the existing user profile will be updated with the new content.<br/> _feedback_: update the existing user profile based on user feedback. See <a href="#feedback">Feedback</a> for details.<br/> If both _user_profile_ and _feedback_ are provided, first the user profile is updated/replaced with the new contents from _user_profile_, and after that the user profile is updated again based on the feedback. |
+| _DELETE /api/app_users/:id_ | Delete the user profile of the user with identifier _:id_. | _user_id_: specifies the identifier of the user within the scope of the calling application.|
 
 ##
 # <a name="feedback">Feedback</a>
@@ -46,7 +46,7 @@ A Feedback object is an array containing a list of feedback inputs. A feedback i
 | _action_ | The action carried out by the user. The current version supports the following values: _"Accepted"_ and _"Rejected"_. | _"Accepted"_ |
 | _lo_profile_ | If exists, the profile of the Learning Object related with the action specified in _action_. | _{"resource_type":"TEXT","title":"South Wales daily news - 1895-07-30"}_ |  
 
-For instance, if a user rejects a recommendation of a photograph of Madrid, the following feedback can be sent to the EuropeanaRS instance in order to enhance future recommendations: _[{action:"Rejected", lo_profile:{"resource_type":"IMAGE","title":"Madrid - Cibeles - 1982."}]_. The more data we provide, the better will be the future recommendations.  
+For instance, if a user accepts a recommendation of a photograph of Madrid, the following feedback can be sent to the EuropeanaRS instance in order to enhance future recommendations: _[{action:"Accepted", lo_profile:{"resource_type":"IMAGE","title":"Madrid - Cibeles - 1982."}]_. The more data we provide, the better will be the future recommendations.  
 
 &nbsp;
 
