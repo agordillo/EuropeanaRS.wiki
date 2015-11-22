@@ -258,7 +258,7 @@ EuropeanaRS requires [Sphinx](http://sphinxsearch.com/) 2.2.10 or higher as sear
 wget http://sphinxsearch.com/files/sphinxsearch_2.2.10-release-0ubuntu12~precise_amd64.deb
 sudo dpkg -i sphinxsearch_2.2.10-release-0ubuntu12~precise_amd64.deb
 ``` 
-
+  
 Besides, you must copy the file **/config/thinking_sphinx.yml.example** to config/thinking_sphinx.yml.  
 
 ```bash
