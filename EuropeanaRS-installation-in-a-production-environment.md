@@ -146,7 +146,13 @@ cp /u/apps/europeanars/current/extras/check_daemon.sh /u/apps/europeanars/shared
 Copy the cron task:
 ```bash
 sudo cp /u/apps/europeanars/current/extras/cron/europeanars_cron /etc/cron.d/europeanars_cron
-```
+```  
+
+Copy the thinking sphinx configuration file into the shared folder:
+```bash
+cp /u/apps/europeanars/current/config/thinking_sphinx.yml.example /u/apps/europeanars/shared/thinking_sphinx.yml
+```  
+
 
 ## <a name="database">Configuring database</a>
 We will create the database file in /u/apps/europeanars/shared/database.yml , which will include the settings for accessing the postgresql database previously configured.
@@ -306,6 +312,7 @@ sudo ln -s /etc/apache2/sites-available/europeanars.conf /etc/apache2/sites-enab
 
 To finish the installation:
 ```bash
+cp  /u/apps/europeanars/shared/thinking_sphinx.yml /u/apps/europeanars/current/config/thinking_sphinx.yml
 cp  /u/apps/europeanars/shared/database.yml /u/apps/europeanars/current/config/database.yml
 cp  /u/apps/europeanars/shared/application_config.yml /u/apps/europeanars/current/config/application_config.yml
 cd /u/apps/europeanars/current
@@ -404,5 +411,4 @@ Finally, for ease of use, we create the following symbolic link in our home dire
 cd /home/{username}
 ln -s /u/apps/europeanars/current europeanars
 ```
-
 
