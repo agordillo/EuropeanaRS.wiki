@@ -16,6 +16,7 @@ In the following table, all the possible settings are described:
 | secret_token    | A secret key to cypher password and cookies. It must not be published. |
 | mail        | Configuration of the mail sender in EuropeanaRS. Allows to set up ActionMailer. Default mail[type] is "SMTP", but "SENDMAIL" is also accepted. The different configuration options are described in the [ActionMailer documentation](http://api.rubyonrails.org/classes/ActionMailer/Base.html).  |
 | mail[main_mail]      | The contact email address. Should be a valid email.  |
+| mail[no_reply_mail]      | The email address that will be displayed  on the mails sent by the server on which a response is not expected. |
 | europeana     | Settings related to the Europeana repository.  |
 | europeana[api_key]     | Europeana API Key  |
 | europeana[private_key]     | Europeana API Private Key  |
