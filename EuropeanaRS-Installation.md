@@ -215,6 +215,7 @@ development:
   adapter: postgresql
   encoding: unicode
   database: europeanars_development
+  host: localhost
   pool: 5
   username: postgres
   password: {your_db_password}
