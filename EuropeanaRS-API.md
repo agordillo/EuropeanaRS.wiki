@@ -69,7 +69,7 @@ If a Learning Object Profile is provided to the API in the _lo_profile_ key, Eur
 The following table lists all the default available fields for a Learning Object Profile:   
 
 | Field        | Description        |  Value example |
-|:-------------:|:-------------:|:-----:|:-----:|
+|:-------------:|:-------------:|:-----:|
 | _resource_type_ | The type of the Learning Object. Possible values are: _"TEXT"_, _"VIDEO"_, _"SOUND"_, _"IMAGE"_ and _"3D"_. | _"TEXT"_ |
 | _title_ | The title of the Learning Object. | _"South Wales daily news - 1895-07-30"_ |
 | _description_ | The description of the Learning Object. | _"Began with issue for: No. 1 (7 Feb. 1872)."_ |
@@ -90,7 +90,7 @@ If a User Profile is provided to the API in the _user_profile_ key, EuropeanaRS 
 The following table lists all the default available fields for a User Profile:   
 
 | Field        | Description        |  Value example |
-|:-------------:|:-------------:|:-----:|:-----:|
+|:-------------:|:-------------:|:-----:|
 | _language_ | The language of the User according to the [ISO 639](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) standard. | _"es"_ |
 | _los_ | A JSON array (in string format) containing a list of Learning Object Profiles liked or visited by the user in the past. | _'[{"resource_type":"TEXT","title":"South Wales daily news - 1895-07-30","description":"Began with issue for: No. 1 (7 Feb. 1872).","language":"en","year":1895}]'_ |  
 
