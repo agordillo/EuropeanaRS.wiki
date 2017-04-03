@@ -42,7 +42,7 @@ If a Feedback object is provided in the _feedback_ key when updating a user prof
 A Feedback object is an array containing a list of feedback inputs. A feedback input usually consists in an action carried out by the user. The following table lists all the default available fields for a Feedback input:   
 
 | Field        | Description        |  Value example |
-|:-------------:|:-------------:|:-----:|:-----:|
+|:-------------:|:-------------:|:-----:|
 | _action_ | The action carried out by the user. The current version supports the following values: _"Accepted"_ and _"Rejected"_. | _"Accepted"_ |
 | _lo_profile_ | If exists, the profile of the Learning Object related with the action specified in _action_. | _{"resource_type":"TEXT","title":"South Wales daily news - 1895-07-30"}_ |  
 
