@@ -282,7 +282,7 @@ Start the server executing:
 
 ```bash
 bundle exec rake ts:rebuild
-rails s
+bundle exec rails s
 ```  
 
 Check that it is working with a web browser by opening <a href="http://localhost:3000">http://localhost:3000</a>.   
