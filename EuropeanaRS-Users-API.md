@@ -24,7 +24,7 @@ This documentation belongs to the **version 1.0** of the EuropeanaRS API.
 # <a name="methods">Methods and Query Syntax</a>
 ##  
 
-The access point of the EuropeanaRS Users API is **/api/app_users**. So, for the Europeana instance http://europeanars.global.dit.upm.es, the EuropeanaRS Users API is available at **http://europeanars.global.dit.upm.es/api/app_users**.    
+The access point of the EuropeanaRS Users API is **/api/app_users**. So, for the Europeana instance http://europeanars.dit.upm.es, the EuropeanaRS Users API is available at **http://europeanars.dit.upm.es/api/app_users**.    
 Basically, it's a REST API which allows applications to create, update and delete user profiles.  
 The following methods are available:   
 
