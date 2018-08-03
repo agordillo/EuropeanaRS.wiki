@@ -44,7 +44,7 @@ Several API Keys can be created with the same user for different applications.
 ## <a name="query_syntax">Query Syntax</a>
 ## 
 
-The access point of the EuropeanaRS API is **/api**. So, for the Europeana instance http://europeanars.global.dit.upm.es, the EuropeanaRS API is available at **http://europeanars.global.dit.upm.es/api**.  
+The access point of the EuropeanaRS API is **/api**. So, for the Europeana instance http://europeanars.dit.upm.es, the EuropeanaRS API is available at **http://europeanars.dit.upm.es/api**.  
 At this same URL, the main and default method of the EuropeanaRS API to request Learning Object recommendations is available. Other secondary methods of the API are covered in other documents.  
 
 In the following table, the main parameters admitted by the API are described:  
